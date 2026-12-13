@@ -8,8 +8,50 @@
 
   const loader = document.getElementById('stage-loader');
   const header = document.getElementById('site-header');
+  const sceneRail = document.getElementById('scene-rail');
+  const railDots = Array.from(document.querySelectorAll('.rail-dot'));
   const coverTitle = document.getElementById('cover-title');
   const scrollTrack = document.getElementById('scroll-track');
+
+  const CHAPTER_STOPS = [0.0, 0.28, 0.48, 0.68, 0.90];
+  const DESSERT_DOSSIERS = {
+    macaron: {
+      title: 'Le Macaron Parisien',
+      origin: 'Paris, 1930s · Perfected by Pierre Desfontaines at Maison Ladurée',
+      history:
+        'Originally brought from Renaissance Italy as single almond cookies and baked in French convents such as Nancy, the modern Parisian macaron was born when Pierre Desfontaines joined two meringue shells with rich chocolate ganache.',
+      technique:
+        'Aged egg whites are whipped into glossy Italian meringue and folded with finely milled almond flour (macaronnage) until the batter ribbons, then rested for 45 minutes so each shell rises with its signature ruffled pied.',
+      ingredients:
+        'Blanched almond meal, confectioners sugar, aged egg whites, Iranian pistachio paste, Damask rose essence, Tahitian vanilla bean, and Valrhona ganache.',
+      pairing:
+        'First-flush Darjeeling tea, jasmine pearl infusion, or a chilled demi-sec Champagne.',
+    },
+    tatin: {
+      title: 'La Tarte Tatin',
+      origin: 'Lamotte-Beuvron, Sologne, 1880s · Created by Stéphanie & Caroline Tatin',
+      history:
+        'Legend holds that Stéphanie Tatin, rushing during hunting season at Hotel Tatin, left apples caramelizing in butter and sugar too long. She covered the pan with pastry, baked it, and inverted it warm to acclaim that reached Maxim’s in Paris.',
+      technique:
+        'Apples are packed tightly upright in a heavy copper or cast-iron pan with salted Normandy butter and sugar, reduced into deep amber caramel before sealing under pâte feuilletée and flipping onto a platter.',
+      ingredients:
+        'Firm Golden Delicious or Reine des Reinettes apples, granulated cane sugar, cultured salted Normandy butter, Madagascar vanilla bean, and crisp puff pastry.',
+      pairing:
+        'Crème fraîche d’Isigny on the side with aged Calvados Pays d’Auge or late-harvest Chenin Blanc.',
+    },
+    millefeuille: {
+      title: 'Le Mille-Feuille',
+      origin: 'Paris, 19th Century · Codified by Master Pâtissier Antoine Carême',
+      history:
+        'Literally meaning "a thousand leaves," this architectural pastry evolved from Mediterranean layered cakes before Antoine Carême refined French lamination (feuilletage) into crisp, weightless pastry sheets.',
+      technique:
+        'Dough is wrapped around a cold butter block and folded through six precise turns, docked and baked flat under weighted trays for uniform shatter, then layered with pastry cream and combed fondant.',
+      ingredients:
+        'High-fat cultured butter, stone-ground pastry flour, Bourbon vanilla bean crème pâtissière, glossy sugar fondant, and dark chocolate feathering.',
+      pairing:
+        'Single-origin Ethiopian espresso, café crème, or a lightly oaked Sauternes.',
+    },
+  };
 
   const scenes = [
     { id: 1, el: document.getElementById('scene-1'), start: 0.0, end: 0.20, transStart: 0.0, transEnd: 0.0 },
@@ -105,6 +147,15 @@
       const baseNearTy = id === 2 ? -140 : 0;
       const baseNearTx = id === 2 ? -60 : 0;
       zNear.style.transform = `translate3d(${(baseNearTx + nearTx).toFixed(2)}px, ${(baseNearTy + nearTy).toFixed(2)}px, 0) scale(${nearScale.toFixed(4)})`;
+
+      // Selective optical rack-focus on near-lens elements during entry/exit
+      if (!isReducedMotion && !isScreenshot) {
+        const edgeDist = Math.min(localT, 1 - localT);
+        const blurPx = edgeDist < 0.14 ? (1 - edgeDist / 0.14) * 3.2 : 0;
+        zNear.style.filter = blurPx >= 0.25 ? `blur(${blurPx.toFixed(2)}px)` : 'none';
+      } else {
+        zNear.style.filter = 'none';
+      }
     }
 
     // Cover title Z-sandwiched drift
@@ -128,6 +179,18 @@
     const showHeader = p > 0.08;
     header.classList.toggle('is-visible', showHeader);
     header.inert = !showHeader;
+    if (sceneRail) {
+      sceneRail.classList.toggle('is-visible', showHeader);
+      sceneRail.inert = !showHeader;
+      let activeIdx = 0;
+      if (p >= 0.76) activeIdx = 4;
+      else if (p >= 0.56) activeIdx = 3;
+      else if (p >= 0.36) activeIdx = 2;
+      else if (p >= 0.16) activeIdx = 1;
+      railDots.forEach((dot, idx) => {
+        dot.classList.toggle('is-current', idx === activeIdx);
+      });
+    }
 
     for (const scene of scenes) {
       applySceneTransforms(scene, p, pointerX, pointerY);
@@ -137,7 +200,7 @@
   function populateQaBoxes() {
     const boxes = [];
     const candidates = document.querySelectorAll(
-      '.cover-title, .cover-subtitle, .story-copy .chapter-title, .story-copy .chapter-body, .btn-primary, .btn-secondary, .site-header.is-visible .brand-wordmark, .site-header.is-visible .nav-cta'
+      '.cover-title, .cover-subtitle, .story-copy .chapter-title, .story-copy .chapter-body, .chapter-cta, .btn-primary, .btn-secondary, .site-header.is-visible .brand-wordmark, .site-header.is-visible .nav-cta'
     );
     for (const el of candidates) {
       const style = window.getComputedStyle(el);
@@ -194,6 +257,43 @@
       const id = btn.getAttribute('data-open-dialog');
       const dlg = document.getElementById(id);
       if (dlg && typeof dlg.showModal === 'function') dlg.showModal();
+    });
+  });
+
+  const dossierDialog = document.getElementById('dialog-dossier');
+  document.querySelectorAll('[data-open-dossier]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const key = btn.getAttribute('data-open-dossier');
+      const data = DESSERT_DOSSIERS[key];
+      if (!data || !dossierDialog) return;
+      document.getElementById('dossier-heading').textContent = data.title;
+      document.getElementById('dossier-origin').textContent = data.origin;
+      document.getElementById('dossier-history').textContent = data.history;
+      document.getElementById('dossier-technique').textContent = data.technique;
+      document.getElementById('dossier-ingredients').textContent = data.ingredients;
+      document.getElementById('dossier-pairing').textContent = data.pairing;
+      dossierDialog.showModal();
+    });
+  });
+
+  window.addEventListener('keydown', (e) => {
+    if (document.querySelector('dialog[open]')) return;
+    if (e.key !== 'ArrowDown' && e.key !== 'PageDown' && e.key !== 'ArrowUp' && e.key !== 'PageUp') return;
+    e.preventDefault();
+    const maxScroll = Math.max(1, scrollTrack.offsetHeight - window.innerHeight);
+    let nearest = 0;
+    let bestDist = Infinity;
+    CHAPTER_STOPS.forEach((stop, idx) => {
+      const d = Math.abs(currentProgress - stop);
+      if (d < bestDist) { bestDist = d; nearest = idx; }
+    });
+    const nextIdx =
+      e.key === 'ArrowDown' || e.key === 'PageDown'
+        ? Math.min(CHAPTER_STOPS.length - 1, nearest + 1)
+        : Math.max(0, nearest - 1);
+    window.scrollTo({
+      top: CHAPTER_STOPS[nextIdx] * maxScroll,
+      behavior: isReducedMotion ? 'auto' : 'smooth',
     });
   });
 

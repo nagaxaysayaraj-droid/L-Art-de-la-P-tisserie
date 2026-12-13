@@ -4,6 +4,21 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>L'Art de la Pâtisserie | Three Icons of French Dessert</title>
+  <meta
+    name="description"
+    content="An interactive 2.5D scroll-driven journey through France's three most iconic desserts: Le Macaron Parisien, La Tarte Tatin, and Le Mille-Feuille."
+  />
+  <meta property="og:title" content="L'Art de la Pâtisserie | Three Icons of French Dessert" />
+  <meta
+    property="og:description"
+    content="Explore the history, craft, and ingredients behind Macaron Parisien, Tarte Tatin, and Mille-Feuille in a 4K 2.5D Parisian salon."
+  />
+  <meta property="og:image" content="https://l-art-de-la-patisserie.netlify.app/assets/layers/s1-scene-3840.webp" />
+  <link
+    rel="icon"
+    type="image/svg+xml"
+    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23121016'/%3E%3Ccircle cx='32' cy='32' r='22' fill='none' stroke='%23d8b47c' stroke-width='2.5'/%3E%3Ctext x='32' y='41' text-anchor='middle' font-family='Georgia,serif' font-size='28' fill='%23d8b47c'%3EP%3C/text%3E%3C/svg%3E"
+  />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link
@@ -35,6 +50,24 @@
       </button>
     </div>
   </header>
+
+  <nav id="scene-rail" class="scene-rail" aria-label="Chapter navigation" inert>
+    <button type="button" class="rail-dot is-current" data-scroll-to="0" data-scene-target="1" aria-label="Grand Salon Cover">
+      <span class="rail-label">Grand Salon</span>
+    </button>
+    <button type="button" class="rail-dot" data-scroll-to="0.28" data-scene-target="2" aria-label="Le Macaron Parisien">
+      <span class="rail-label">Macaron</span>
+    </button>
+    <button type="button" class="rail-dot" data-scroll-to="0.48" data-scene-target="3" aria-label="La Tarte Tatin">
+      <span class="rail-label">Tarte Tatin</span>
+    </button>
+    <button type="button" class="rail-dot" data-scroll-to="0.68" data-scene-target="4" aria-label="Le Mille-Feuille">
+      <span class="rail-label">Mille-Feuille</span>
+    </button>
+    <button type="button" class="rail-dot" data-scroll-to="0.90" data-scene-target="5" aria-label="Le Salon de Dégustation">
+      <span class="rail-label">Dégustation</span>
+    </button>
+  </nav>
 
   <main id="stage" class="stage" aria-label="Interactive 2.5D story of three iconic French desserts">
     <div id="stage-frame" class="stage-frame">
@@ -95,6 +128,14 @@
           <p class="chapter-body">
             Born in sixteenth-century monastery kitchens and transformed in Paris by Pierre Desfontaines of Ladurée, two crisp almond meringue shells cradle silky ganache and fruit preserves.
           </p>
+          <p class="chapter-body chapter-body-secondary">
+            Through patient macaronnage, aged egg whites and fine almond flour bake into glossy domes with delicate ruffled feet, balancing pistachio, Damask rose, and Tahitian vanilla.
+          </p>
+          <div class="chapter-actions">
+            <button type="button" class="chapter-cta" data-open-dossier="macaron">
+              Macaron Craft &amp; History
+            </button>
+          </div>
         </div>
       </section>
 
@@ -124,8 +165,16 @@
         <div class="story-copy copy-right" data-copy="3">
           <h2 class="chapter-title">La Tarte Tatin</h2>
           <p class="chapter-body">
-            Created by happy accident at Hotel Tatin in Sologne, firm apples slow-cooked in salted butter and amber sugar are sealed beneath crisp puff pastry and inverted straight from the hearth.
+            Created by happy accident at Hotel Tatin in Sologne during the 1880s, firm orchard apples slow-cooked in salted butter and amber sugar are sealed beneath crisp puff pastry and inverted straight from the hearth.
           </p>
+          <p class="chapter-body chapter-body-secondary">
+            Patient dry-to-wet caramelization concentrates natural pectin into a mahogany glaze that clings to tender fruit while the upper crust stays airy and crisp.
+          </p>
+          <div class="chapter-actions">
+            <button type="button" class="chapter-cta" data-open-dossier="tatin">
+              Hotel Tatin Story &amp; Recipe
+            </button>
+          </div>
         </div>
       </section>
 
@@ -157,6 +206,14 @@
           <p class="chapter-body">
             Perfected by nineteenth-century master Antoine Carême, three shattering sheets of laminated feuilletage alternate with Madagascar vanilla crème pâtissière beneath marbled fondant and dark chocolate.
           </p>
+          <p class="chapter-body chapter-body-secondary">
+            Six precise folds of cold Normandy butter create hundreds of crisp pastry strata, pressed flat under weighted trays before a feathered cocoa glaze crowns the top.
+          </p>
+          <div class="chapter-actions">
+            <button type="button" class="chapter-cta" data-open-dossier="millefeuille">
+              Anatomy of Feuilletage
+            </button>
+          </div>
         </div>
       </section>
 
@@ -264,6 +321,35 @@
           <p><strong>Key Ingredients:</strong> Laminated butter puff pastry, vanilla bean <em>crème pâtissière</em>, fondant icing, dark chocolate.</p>
           <p><strong>Signature Craft:</strong> Six-turn <em>feuilletage</em> baked flat under weight, finished with combed chocolate feathering.</p>
         </article>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- Dialog: Per-Dessert Deep-Dive Dossier -->
+  <dialog id="dialog-dossier" class="salon-dialog" aria-labelledby="dossier-heading">
+    <div class="dialog-shell">
+      <div class="dialog-head">
+        <h3 id="dossier-heading">Dessert Dossier</h3>
+        <button type="button" class="dialog-close" data-close-dialog aria-label="Close dessert dossier">Close</button>
+      </div>
+      <p id="dossier-origin" class="dialog-lead"></p>
+      <div class="dossier-grid">
+        <section class="dossier-block">
+          <h4>Heritage &amp; Story</h4>
+          <p id="dossier-history"></p>
+        </section>
+        <section class="dossier-block">
+          <h4>Signature Technique</h4>
+          <p id="dossier-technique"></p>
+        </section>
+        <section class="dossier-block">
+          <h4>Essential Ingredients</h4>
+          <p id="dossier-ingredients"></p>
+        </section>
+        <section class="dossier-block">
+          <h4>Salon Pairing</h4>
+          <p id="dossier-pairing"></p>
+        </section>
       </div>
     </div>
   </dialog>
