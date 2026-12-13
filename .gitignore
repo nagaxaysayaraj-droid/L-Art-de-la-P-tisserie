@@ -2,6 +2,7 @@ work/
 demolab/
 .agents/
 qa-captures/
+.netlify/
 *.env
 *.env.txt
 .DS_Store
