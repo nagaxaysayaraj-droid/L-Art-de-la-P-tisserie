@@ -1,0 +1,8 @@
+work/
+demolab/
+.agents/
+qa-captures/
+*.env
+*.env.txt
+.DS_Store
+Thumbs.db

@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>L'Art de la Pâtisserie | Three Icons of French Dessert</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div id="stage-loader" aria-live="polite">
+    <div class="loader-inner">
+      <p class="loader-title">L'Art de la Pâtisserie</p>
+      <div class="loader-bar" role="progressbar" aria-label="Loading salon scenes">
+        <span class="loader-fill"></span>
+      </div>
+    </div>
+  </div>
+
+  <header id="site-header" class="site-header" inert>
+    <button type="button" class="brand-wordmark" data-scroll-to="0">
+      L'Art de la Pâtisserie
+    </button>
+    <div class="header-actions">
+      <button type="button" class="nav-cta nav-cta-outline" data-open-dialog="dialog-recipes">
+        Heritage Recipes
+      </button>
+      <button type="button" class="nav-cta nav-cta-solid" data-open-dialog="dialog-tasting">
+        Tasting Menu
+      </button>
+    </div>
+  </header>
+
+  <main id="stage" class="stage" aria-label="Interactive 2.5D story of three iconic French desserts">
+    <div id="stage-frame" class="stage-frame">
+      <!-- Scene 1: Cover -->
+      <section id="scene-1" class="scene is-active" data-scene="1" aria-label="Opening Salon">
+        <img
+          class="layer z-scene"
+          src="assets/layers/s1-scene-3840.webp"
+          alt="Candlelit Parisian patisserie salon with crystal chandelier and dark marble counter"
+          width="3840"
+          height="2160"
+        />
+        <div class="cover-title-wrap" id="cover-title">
+          <h1 class="cover-title">L'Art de la Pâtisserie</h1>
+          <p class="cover-subtitle">Three icons of French dessert craft, layered in sugar, butter, and time.</p>
+        </div>
+        <img
+          class="layer z-mid"
+          src="assets/layers/s1-mid-3840.webp"
+          alt="Tiered gold and marble pastry stand holding macarons, mille-feuille, and tarts"
+          width="3840"
+          height="2160"
+        />
+        <img
+          class="layer z-near"
+          src="assets/layers/s1-near-3840.webp"
+          alt="Carved wrought-iron and bordeaux velvet salon archway"
+          width="3840"
+          height="2160"
+        />
+      </section>
+
+      <!-- Scene 2: Macaron Parisien -->
+      <section id="scene-2" class="scene" data-scene="2" aria-label="Le Macaron Parisien">
+        <img
+          class="layer z-scene"
+          src="assets/layers/s2-scene-3840.webp"
+          alt="Parisian salon vitrine and bordeaux velvet wall in warm candlelight"
+          width="3840"
+          height="2160"
+        />
+        <img
+          class="layer z-mid"
+          src="assets/layers/s2-mid-3840.webp"
+          alt="Pistachio, rose, and vanilla macarons stacked on a porcelain pedestal"
+          width="3840"
+          height="2160"
+        />
+        <img
+          class="layer z-near"
+          src="assets/layers/s2-near-3840.webp"
+          alt="Crystal cloche rim and antique gold pastry tongs"
+          width="3840"
+          height="2160"
+        />
+        <div class="story-copy copy-left" data-copy="2">
+          <h2 class="chapter-title">Le Macaron Parisien</h2>
+          <p class="chapter-body">
+            Born in sixteenth-century monastery kitchens and transformed in Paris by Pierre Desfontaines of Ladurée, two crisp almond meringue shells cradle silky ganache and fruit preserves.
+          </p>
+        </div>
+      </section>
+
+      <!-- Scene 3: Tarte Tatin -->
+      <section id="scene-3" class="scene" data-scene="3" aria-label="La Tarte Tatin">
+        <img
+          class="layer z-scene"
+          src="assets/layers/s3-scene-3840.webp"
+          alt="Rustic Sologne copper-kitchen hearth with warm oven glow and dark oak paneling"
+          width="3840"
+          height="2160"
+        />
+        <img
+          class="layer z-mid"
+          src="assets/layers/s3-mid-3840.webp"
+          alt="Caramelized upside-down apple Tarte Tatin in a seasoned copper skillet"
+          width="3840"
+          height="2160"
+        />
+        <img
+          class="layer z-near"
+          src="assets/layers/s3-near-3840.webp"
+          alt="Orchard apple branch, Madagascar vanilla pods, and cinnamon sticks"
+          width="3840"
+          height="2160"
+        />
+        <div class="story-copy copy-right" data-copy="3">
+          <h2 class="chapter-title">La Tarte Tatin</h2>
+          <p class="chapter-body">
+            Created by happy accident at Hotel Tatin in Sologne, firm apples slow-cooked in salted butter and amber sugar are sealed beneath crisp puff pastry and inverted straight from the hearth.
+          </p>
+        </div>
+      </section>
+
+      <!-- Scene 4: Mille-Feuille -->
+      <section id="scene-4" class="scene" data-scene="4" aria-label="Le Mille-Feuille">
+        <img
+          class="layer z-scene"
+          src="assets/layers/s4-scene-3840.webp"
+          alt="Nineteenth-century Parisian patisserie marble workbench and dark limestone wall"
+          width="3840"
+          height="2160"
+        />
+        <img
+          class="layer z-mid"
+          src="assets/layers/s4-mid-3840.webp"
+          alt="Precision-cut Mille-Feuille with laminated pastry layers, vanilla cream, and feathered fondant"
+          width="3840"
+          height="2160"
+        />
+        <img
+          class="layer z-near"
+          src="assets/layers/s4-near-3840.webp"
+          alt="Antique brass pastry knife and fine dusting of powdered sugar"
+          width="3840"
+          height="2160"
+        />
+        <div class="story-copy copy-left" data-copy="4">
+          <h2 class="chapter-title">Le Mille-Feuille</h2>
+          <p class="chapter-body">
+            Perfected by nineteenth-century master Antoine Carême, three shattering sheets of laminated feuilletage alternate with Madagascar vanilla crème pâtissière beneath marbled fondant and dark chocolate.
+          </p>
+        </div>
+      </section>
+
+      <!-- Scene 5: Finale -->
+      <section id="scene-5" class="scene" data-scene="5" aria-label="Le Salon de Dégustation">
+        <img
+          class="layer z-scene"
+          src="assets/layers/s5-scene-3840.webp"
+          alt="Evening Parisian tasting salon with dark marble table, candlelight, and espresso"
+          width="3840"
+          height="2160"
+        />
+        <img
+          class="layer z-mid"
+          src="assets/layers/s5-mid-3840.webp"
+          alt="Ornate brass salon menu stand and gilded tasting plate"
+          width="3840"
+          height="2160"
+        />
+        <img
+          class="layer z-near"
+          src="assets/layers/s5-near-3840.webp"
+          alt="Deep bordeaux velvet salon curtains with gold braided tiebacks"
+          width="3840"
+          height="2160"
+        />
+        <div class="story-copy copy-finale" data-copy="5">
+          <h2 class="chapter-title">Le Salon de Dégustation</h2>
+          <p class="chapter-body">
+            Every classic of French pâtisserie balances architecture with restraint: crisp caramel, laminated butter, and delicate almond meringue served warm by candlelight.
+          </p>
+          <div class="finale-actions">
+            <button type="button" class="btn-primary" data-open-dialog="dialog-tasting">
+              Explore Tasting Menu
+            </button>
+            <button type="button" class="btn-secondary" data-open-dialog="dialog-recipes">
+              View Heritage Notes
+            </button>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <div id="scroll-track" class="scroll-track" aria-hidden="true"></div>
+
+  <!-- Dialog: Tasting Menu -->
+  <dialog id="dialog-tasting" class="salon-dialog" aria-labelledby="tasting-heading">
+    <div class="dialog-shell">
+      <div class="dialog-head">
+        <h3 id="tasting-heading">La Carte de Dégustation</h3>
+        <button type="button" class="dialog-close" data-close-dialog aria-label="Close tasting menu">Close</button>
+      </div>
+      <p class="dialog-lead">Curated evening flight pairing three signature desserts with Parisian salon infusions.</p>
+      <ul class="tasting-list">
+        <li>
+          <div class="tasting-row">
+            <strong>Macaron Parisien Trio</strong>
+            <span class="tasting-price">€14</span>
+          </div>
+          <p>Iranian pistachio ganache, Damask rose petal buttercream, and Tahitian vanilla bean. Paired with Darjeeling First Flush.</p>
+        </li>
+        <li>
+          <div class="tasting-row">
+            <strong>Tarte Tatin de Sologne</strong>
+            <span class="tasting-price">€16</span>
+          </div>
+          <p>Caramelized Golden Delicious apples baked in cultured Normandy butter puff pastry, served warm with crème fraîche d'Isigny.</p>
+        </li>
+        <li>
+          <div class="tasting-row">
+            <strong>Mille-Feuille Tradition</strong>
+            <span class="tasting-price">€15</span>
+          </div>
+          <p>Inverted puff pastry caramelized to order, layered with Bourbon vanilla crème pâtissière and feathered Valrhona dark chocolate.</p>
+        </li>
+      </ul>
+    </div>
+  </dialog>
+
+  <!-- Dialog: Heritage Recipes & Ingredients -->
+  <dialog id="dialog-recipes" class="salon-dialog" aria-labelledby="recipes-heading">
+    <div class="dialog-shell">
+      <div class="dialog-head">
+        <h3 id="recipes-heading">Savoir-Faire &amp; Ingredients</h3>
+        <button type="button" class="dialog-close" data-close-dialog aria-label="Close heritage notes">Close</button>
+      </div>
+      <p class="dialog-lead">Origins, craft techniques, and essential ingredients behind France's three landmark pastries.</p>
+      <div class="recipe-grid">
+        <article class="recipe-card">
+          <h4>Macaron Parisien</h4>
+          <p class="recipe-meta">Paris, 20th Century · Ladurée</p>
+          <p><strong>Key Ingredients:</strong> Fine almond flour, powdered sugar, aged egg whites, Italian meringue syrup, chocolate ganache.</p>
+          <p><strong>Signature Craft:</strong> <em>Macaronnage</em> folding until batter flows like ribbon, rested to form crisp ruffled feet.</p>
+        </article>
+        <article class="recipe-card">
+          <h4>Tarte Tatin</h4>
+          <p class="recipe-meta">Lamotte-Beuvron, 1880s · Hotel Tatin</p>
+          <p><strong>Key Ingredients:</strong> Firm orchard apples, granulated sugar, unsalted Normandy butter, round sheet of <em>pâte feuilletée</em>.</p>
+          <p><strong>Signature Craft:</strong> Deep dry-to-wet caramelization in heavy copper before baking crust-up and inverting warm.</p>
+        </article>
+        <article class="recipe-card">
+          <h4>Mille-Feuille</h4>
+          <p class="recipe-meta">Paris, 19th Century · Antoine Carême</p>
+          <p><strong>Key Ingredients:</strong> Laminated butter puff pastry, vanilla bean <em>crème pâtissière</em>, fondant icing, dark chocolate.</p>
+          <p><strong>Signature Craft:</strong> Six-turn <em>feuilletage</em> baked flat under weight, finished with combed chocolate feathering.</p>
+        </article>
+      </div>
+    </div>
+  </dialog>
+
+  <script src="app.js"></script>
+</body>
+</html>
